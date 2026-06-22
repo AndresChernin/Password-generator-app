@@ -1,0 +1,137 @@
+:root{
+    /*-----------colors ----------------*/
+    --body-background-color:hsl(0, 1%, 16%);
+    --container-bg-color:hsl(0, 2%, 25%);
+    --gray-text-color:hsl(0, 3%, 74%);
+    --dark-text-color:hsl(0, 1%, 44%);
+    --icons-button-color:#A4FFAF;
+   /*---------gaps----------------------*/
+   --main-container-gap:1rem;
+   --container-inner-padding:1rem;
+   /*--------colors--------------------*/
+   
+}
+html,body{
+    margin:0;
+    padding:0;
+    
+    min-height:100vh;
+    height:auto;
+    background-color: var(--body-background-color);
+    padding-top:3rem;
+    padding-bottom: 8rem;
+    display:flex;
+    flex-direction: column;
+    align-items: stretch;
+    
+    gap:5rem;
+    
+}
+.regular{
+    font-family: 'JetBrains Mono',monospace;
+    font-weight: 400;
+}
+.bold{
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 700;
+}
+.italic{
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 400;
+    font-style: italic;
+}
+.bold-italic{
+    font-family: 'JetBrains Mono',monospace;
+    font-weight: 700;
+    font-style: italic;
+}
+.dark-black-text{
+    color:var(--dark-text-color);
+}
+.white-text{
+    color:white;
+}
+.almost-black-text{
+    color:rgb(73, 71, 71);
+    font-size:25px;
+}
+
+.hell-black-text{
+    color:var(--gray-text-color);
+}
+.small-text{
+    font-size:20px;
+}
+.middle-text{
+    font-size:30px;
+    color:white;
+}
+
+p,h1,h2{
+    padding:0;
+    margin:0;
+    font-weight: 700;
+    color:var(--contaienr-bg-color);
+}
+p{
+    font-size: 25px;
+}
+h2{
+    color:var(--mittle-dark-gray-text);
+}
+button, input{
+    font-family: Jet Brains Mono;
+}
+/*.container-splitter{
+    display:flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}*/
+/*h1{
+    width:4ch;
+    /*text-align: center;*/
+    /*color:var(--dark-green-text);
+    /*letter-spacing: 15px;
+}*/
+#root{
+    min-height:100vh;
+    
+    margin:0;
+    padding:0;
+    width:100%;
+    display:flex;
+    justify-content: center;
+    
+}
+.main-container{
+    width:min(95%,550px);
+    
+    padding-top:2rem;
+    padding-bottom: 5rem;
+    padding-left:1.5rem;
+    padding-right:1.5rem;
+    
+    box-sizing: border-box;
+    display:flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    
+}
+.titel-part{
+    width:100%;
+    box-sizing: border-box;
+    display:flex;
+    justify-content: center;
+    align-items: center;
+    padding:var(--container-inner-padding);
+}
+
+@Media(max-width:300px){
+    .main-container{
+        width:100%;
+        padding-left:0;
+        padding-right:0;
+    }
+}
