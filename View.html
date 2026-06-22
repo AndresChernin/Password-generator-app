@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en" >
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Password generator app</title>
+    
+    
+    <link rel="stylesheet" href="styles-for-main-container.css">
+    <link rel="stylesheet" href="styles-for-password-output-container.css">
+    <link rel="stylesheet" href="styles-for-input-container.css"> 
+    <link rel="stylesheet" href="styles-for-strength-container.css">
+    <link rel="stylesheet" href="styles-for-generate-container.css">
+    <link rel="stylesheet" href="styles-for-error-container.css"> 
+   <!-- styles-for-tip-part-container.css">
+   
+     
+    -->
+    <link href=
+    "https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500&display=swap" 
+    rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Jet+Brains+Mono:wght@300;400;700;900&display=swap"
+ rel="stylesheet">
+    
+  </head>
+  <body>
+    <!--<div class="container-splitter">
+    <h1>SPLI</h1>
+    <h1>TTER</h1>
+    </div>-->
+    <div id="root"></div>
+    
+    <script src="https://unpkg.com/supersimpledev/react.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+
+    <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+    
+    
+   <script src="PasswordOutputComponent.jsx" type="text/babel"></script>
+   <script src="InputComponent.jsx" type="text/babel"></script>
+   <script src="IncludeComponent.jsx" type="text/babel"></script>
+   <script src="StrengthComponent.jsx" type="text/babel"></script>
+   <script src="Controller.js" type="text/babel"></script>
+   <script src="Model.js" type="text/babel"></script>
+   <script src="GenerateComponent.jsx" type="text/babel"></script>
+   <script src="ErrorComponent.jsx" type="text/babel"></script>
+  <!--  <script src="TipCalculator.js" type="text/babel"></script>
+    --> 
+   <!-- <script src="NumberOfPersons.jsx" type="text/babel"></script>
+    
+    
+    
+    <script src="bankData.js"></script>
+    <script src="articlesData.js"></script>-->
+    <!--/*<script src="MiddleComponent.jsx" type="text/babel"></script>
+    
+    <script src="SuccessComponent.jsx" type="text/babel"></script>
+    <script src="ValidationModel.mjs"></script>*/}-->
+    <script type="text/babel">
+      
+
+
+       function App(){
+        const[password,setPassword]=React.useState("P4$5WOrD!");
+        const[generatingModus,setModus]=React.useState(false);
+        const [length, setLength]=React.useState(0);
+        const [includes,setIncludes]=React.useState({
+         uppercase:"unselected",
+         lowercase:"unselected",
+         numbers:"unselected",
+         symbols:"unselected"
+        });
+        const [strength,setStrength]=React.useState("");
+        const[errors, setErrors]=React.useState({
+        length:"",
+        includes:""
+        });
+        const emptyErrors={lenght:"",includes:""};
+        const emptyIncludes={uppercase:"unselected",
+         lowercase:"unselected",
+         numbers:"unselected",
+         symbols:"unselected"};
+        const controller=React.useRef(new Controller()).current;
+        const model=React.useRef(new Model()).current;
+        function handleChangeOfSlider(e){
+          const newValue=Number(e.target.value);
+          controller.length=newValue;
+          controller.includes=includes;
+          const newStrength=controller.liveStrenthCalculation();
+          setLength(newValue);
+          setStrength(newStrength);
+          if(generatingModus){
+            const finalErrors=controller.validateEmptyInputs();
+            setErrors(finalErrors);
+          }
+        }
+
+        function handleIncludesClick(field){
+          const oldValue=includes[field];
+          let newValue="";
+          if(oldValue==="unselected"){
+            newValue="selected";
+          }
+          else{
+            newValue="unselected";
+          }
+          const newIncludes={...includes,[field]:newValue};
+          console.log(`newIncludes:${(JSON.stringify(newIncludes))}`);
+          setIncludes(newIncludes);
+          controller.length=length;
+          controller.includes=newIncludes;
+          const newStrength=controller.liveStrenthCalculation();
+          setStrength(newStrength);
+          if(generatingModus){
+            const newErrors=controller.validateEmptyInputs();
+            setErrors(newErrors);
+
+          }
+        }
+
+        function noErrors(errors){
+          return Object.values(errors).every(e=>e==="");
+        }
+
+        function handleGenerateClick(){
+            setModus(true);
+            controller.length=length;
+            controller.includes=includes;
+            console.log(`errors:${(JSON.stringify(errors))}`);
+            const finalErrors=controller.validateEmptyInputs();
+            setErrors(finalErrors);
+            if(noErrors(finalErrors)){
+              console.log("We can produce a password!");
+              model.setData(length,includes);
+              console.log(`symbols:${model.getSymbols()}`);
+              model.generatePassword();
+              const newPassword=model.getPassword();
+              setPassword(newPassword);
+          }
+        }
+
+        function handleResetClick(){
+          setModus(false);
+          setErrors(emptyErrors);
+          setLength(0);
+          setIncludes(emptyIncludes);
+          setStrength("");
+          setPassword("P4$5WOrD!");
+        }
+
+        return(
+          <main className={"main-container"} >
+           <div className="titel-part">
+            <p className="regular hell-black-text">Password Generator</p>
+            </div>  
+            <PasswordOutputComponent password={password}
+                                     icon_copy_link="./starter-code/assets/images/icon-copy.svg"/>
+            <ErrorComponent message={errors.length} />
+            <InputComponent icon_check="./starter-code/assets/images/icon-check.svg"
+                            length={length}
+                            onSliderChange={handleChangeOfSlider}
+                            clickOnIncludes={handleIncludesClick}
+                            includeValues={includes} />
+            <ErrorComponent message={errors.includes}  colorClass="hell-background"/>
+            <StrengthComponent strength={strength} />
+            <GenerateComponent icon_arrow="./starter-code/assets/images/icon-arrow-right.svg"
+                             generateFunction={handleGenerateClick}
+                             resetFunction={handleResetClick} />
+          </main>
+         )      
+         
+       }
+      const container = document.querySelector('#root');
+      ReactDOM.createRoot(container).render(<App />);
+    </script>
+  </body>
+</html>
